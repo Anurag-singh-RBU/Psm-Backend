@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Your {{ app_name|e }} verification code</title>
+  </head>
+  <body style="margin:0;padding:0;background-color:#f3f5f7;color:#202733;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;-webkit-font-smoothing:antialiased;">
+    <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">
+      Enter this code to verify your email and finish creating your account.
+    </div>
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f3f5f7;">
+      <tr>
+        <td align="center" style="padding:40px 16px;">
+          <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:600px;background-color:#ffffff;border:1px solid #e3e7ec;border-radius:8px;">
+            <tr>
+              <td style="padding:40px 48px 36px;">
+                <div style="font-size:35px;line-height:24px;font-weight:700;letter-spacing:1.1px;color:#202733;">
+                  <img src="{{ logo_url|e }}" width="40" height="40" alt="" style="display:inline-block;vertical-align:middle;border:0;outline:none;text-decoration:none;margin-right:9px;">
+                  <span style="font-family: monospace; vertical-align:middle;">{{ app_name|e }}</span>
+                </div>
+                <div style="height:1px;background-color:#e9edf1;margin:26px 0 32px;"></div>
+                <h1 style="margin:0 0 16px;font-family: monospace; font-size:30px;line-height:1.25;letter-spacing:-0.6px;font-weight:650;color:#171d27;">VERIFY YOUR EMAIL</h1>
+                <p style="margin:0;font-size:16px;line-height:1.65;color:#596474;">Enter this code to confirm your email address and finish setting up your {{ app_name|e }} account.</p>
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0" align="center" style="margin:30px auto 22px;">
+                  <tr>
+                    {% for digit in otp %}
+                    <td align="center" valign="middle" style="width:42px;height:52px;padding:0 4px;">
+                      <div style="width:38px;height:48px;line-height:48px;text-align:center;background-color:#f4f6f8;border:1px solid #e3e8ee;border-radius:8px;font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace;font-size:24px;font-weight:700;color:#202733;">
+                        {{ digit|e }}
+                      </div>
+                    </td>
+                    {% endfor %}
+                  </tr>
+                </table>
+                <p style="margin:0;text-align:center;font-size:15px;line-height:24px;color:#667181;">This code expires in {{ expiry_minutes }} minutes.</p>
+                <div style="height:1px;background-color:#e9edf1;margin:32px 0 24px;"></div>
+                <p style="margin:0;font-size:15px;line-height:1.65;color:#596474;">If you didn’t create a {{ app_name|e }} account, you can safely ignore this email.</p>
+              </td>
+            </tr>
+          </table>
+          <p style="margin:18px 0 0;font-size:12px;line-height:18px;color:#89919c;">This is an automated account security message.</p>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

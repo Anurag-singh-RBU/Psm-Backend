@@ -1,5 +1,5 @@
 [project]
-name = "psm-backend"
+name = "api"
 version = "1.0.0"
 description = "Backend for the Productive Social Media"
 readme = "README.md"
@@ -7,7 +7,20 @@ authors = [
     { name = "Anurag-singh-RBU", email = "anuragsingh260805@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "alembic>=1.20.1",
+    "argon2-cffi>=25.1.0",
+    "boto3>=1.44.18",
+    "cryptography>=50.0.2",
+    "email-validator>=2.3.0",
+    "google-auth>=2.63.1",
+    "google-auth-oauthlib>=1.6.0",
+    "httpx>=0.29.0",
+    "jinja2>=3.1.6",
+    "pillow>=13.0.0",
+    "pyjwt>=2.15.1",
+    "redis>=8.1.0",
+]
 
 [build-system]
 requires = ["uv_build>=0.12.23,<0.13.0"]
@@ -15,6 +28,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "mypy-boto3-s3>=1.44.14",
     "ruff>=0.16.10",
 ]
 

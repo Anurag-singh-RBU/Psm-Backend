@@ -11,4 +11,5 @@ async def get_db_session() -> AsyncGenerator[AsyncSession]:
     async with SessionFactory() as session:
         yield session
 
-DbSessionDep = Annotated[AsyncSession , Depends(get_db_session)]
+
+DbSessionDep = Annotated[AsyncSession, Depends(get_db_session)]
